@@ -38,3 +38,9 @@ test('auxiliary ornament fonts are local, licensed, hash-pinned and excluded fro
  for(const f of manifest){assert.ok(fs.readFileSync('assets/story-fonts/'+f.license).length>1000);for(const entry of f.files){const data=fs.readFileSync('assets/story-fonts/'+entry.file);assert.equal(data.subarray(0,4).toString(),'wOF2');assert.equal(crypto.createHash('sha256').update(data).digest('hex'),entry.sha256);}}
  assert.equal(story.fontCatalog.length,20);assert.ok(story.dividers.some(([id,,glyph])=>id==='asterisk'&&glyph==='✻'));
 });
+
+test('ready-made ideas use supported, distinct settings without replacing user files',()=>{
+ assert.equal(story.ideas.length,6);const signatures=new Set();
+ for(const idea of story.ideas){const cleaned=story.clean(idea.style);for(const [key,value] of Object.entries(idea.style))assert.equal(cleaned[key],value,idea.id+': '+key);signatures.add(JSON.stringify(idea.style));}
+ assert.equal(signatures.size,6);
+});
